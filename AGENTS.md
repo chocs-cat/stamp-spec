@@ -52,7 +52,7 @@ README.md introduces it for readers and adopters.
 
 ## Roadmap: GitHub Issues
 
-The roadmap is the issue list on `johnfoland/stamp-spec`. Keep it current:
+The roadmap is the issue list on `chocs-cat/stamp-spec`. Keep it current:
 
 - **File ideas as issues, don't just mention them.** When you or the user
   come up with a feature, a follow-up, a bug, or a loose end you won't handle
