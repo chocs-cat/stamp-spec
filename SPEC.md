@@ -316,7 +316,7 @@ SHOULD show the stamp's `level` and say it cannot interpret the rest.
 - **Yeoman** stores generator settings in `.yo-rc.json`, without a record of
   what has been applied since.
 
-## Appendix B. Settled in 0.1, and why
+## Appendix B. Settled questions, and why
 
 - **`level`, not `version`, and bare migration numbers:** so neither is
   mistaken for a release version.

@@ -13,7 +13,7 @@ README.md introduces it for readers and adopters.
 
 - Read `docs/decisions.md`. Those questions are settled: don't reopen one
   unless the user asks. When the user settles a new one, add an entry, and
-  keep SPEC.md's *Settled in 0.1, and why* appendix in step.
+  keep SPEC.md's *Settled questions, and why* appendix in step.
 
 ## Commands
 
