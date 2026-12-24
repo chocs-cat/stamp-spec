@@ -28,7 +28,8 @@ README.md introduces it for readers and adopters.
 - Conventional Commits for pull request titles, as *Releases* describes.
 - CI must pass before a merge; don't bypass a failing required check (no
   `gh pr merge --admin`).
-- Keep README.md in step with SPEC.md, in the same pull request.
+- Keep README.md in step with SPEC.md, in the same pull request. To write,
+  check or update README.md, use repokit's readme skill (`repokit:readme`).
 - CI runs `make check` on one Linux job (Node from `.node-version`); change
   the matrix in `[repokit.ci]` in `.agents/repokit.toml`, and keep it small:
   a job needs a reason there.
