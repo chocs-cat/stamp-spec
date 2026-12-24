@@ -53,9 +53,10 @@ nor a system can collide with the other as both change.
 Stamps are `.agents/<system>.toml` with a bare name, and both the stamp and
 the migrations file carry the system's `source` URL. An applying skill that
 meets a same-named stamp with another source stops; a reader matches stamps
-to installed systems by source. Publisher-qualified file names were ruled out
-as long and fragile (a fork or a change of owner renames every stamp), and
-bare names alone as letting a clash go unnoticed.
+to installed systems by source. A system's former addresses count as its own
+(DEC-8). Publisher-qualified file names were ruled out as long and fragile (a
+fork or a change of owner renames every stamp), and bare names alone as
+letting a clash go unnoticed.
 
 *Where:* SPEC.md §3.4, §4.2.
 
@@ -79,3 +80,21 @@ required scripts were ruled out: they would have dashboards run a system's
 code inside repositories, and many changes are hard to check mechanically.
 
 *Where:* SPEC.md §4.3, §6.
+
+## DEC-8: A system lists its former addresses (2026-12)
+
+A system that moves lists the addresses it was published from before in its
+migrations file, as `former_sources`, and a stamp that names one of them is
+still its own. Without this, a move (relay's from `johnfoland/relay` to
+`chocs-cat/relay`, for example) made the system stop on every stamp it had
+already written, and readers report a clash with no second system. This
+completes DEC-5: a change of owner renames no stamp and strands none.
+Rewriting a stamp's `source` is an ordinary migration the owner can defer or
+decline, because copies of the system from before the move stop on the
+rewritten stamp. Keeping the old URL forever as an opaque identifier was ruled
+out because every new stamp would name an address the system has left, and
+listing former addresses in each stamp because every repository would need a
+change before anything worked. Both format versions stay `1`: the key is
+optional, and existing files read as before.
+
+*Where:* SPEC.md §3.4, §4.2, §5, §6.

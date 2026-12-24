@@ -18,7 +18,8 @@ before 1.0.
 
 **In a skill:** put a `MIGRATIONS.md` beside the skill's `SKILL.md`, with the
 front matter and entries SPEC.md §4 describes, and have the skill update
-repositories as §5 describes.
+repositories as §5 describes. If the skill's repository moves, list its old
+address in `former_sources` (§4.2), so the stamps already written keep working.
 
 **In a tool that lists projects:** read each repository's `.agents/*.toml`
 stamps and compare their `level` with the installed skill's migrations, as
