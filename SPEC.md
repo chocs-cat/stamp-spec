@@ -89,7 +89,8 @@ Every top-level key, and the `[declined]` table, belongs to this spec:
 - `stamp` (integer, required): the stamp format version. This document
   defines `1`.
 - `source` (string, required): the system's source, as its migrations file
-  gives it (§4.2). It tells two systems with the same name apart (§3.4).
+  gives it (§4.2) when the stamp is written. It tells two systems with the
+  same name apart, and stays valid if the system later moves (§3.4).
 - `level` (integer, required): every migration up to and including `level`
   is in the repository, deferred, or declined. `0` means none has been
   reviewed. It is called a level, not a version, to keep it apart from the
@@ -121,14 +122,22 @@ change. Readers MUST ignore keys and tables they don't know.
 
 Systems are named by bare names, so stamps stay short and readable;
 publishers SHOULD choose distinctive ones (the plugin's name, for a plugin).
-The `source` detects the rare clash rather than preventing it:
+The `source` detects the rare clash rather than preventing it. A stamp
+**belongs to** a system of its name when the stamp's `source` is the system's
+`source` or one of its `former_sources`, the addresses it was published from
+before (§4.2):
 
-- An applying skill that finds an existing stamp of its name with a
-  different `source` MUST stop and tell the owner, rather than read or
-  rewrite another system's stamp.
+- An applying skill that finds an existing stamp of its name that does not
+  belong to its system MUST stop and tell the owner, rather than read or
+  rewrite another system's stamp. A stamp with a former source is its own,
+  and it carries on as usual.
+- An applying skill MUST NOT change an existing stamp's `source` except by a
+  migration, which the owner can defer or decline like any other: copies of
+  the system from before the move stop on the rewritten stamp. A stamp that
+  keeps a former source keeps working.
 - A reader that finds several installed systems with one name matches each
-  stamp to the one with the same `source`, and reports a clash when none
-  matches.
+  stamp to the one it belongs to, and reports a clash when it belongs to
+  none.
 
 ### 3.5 A repository with no stamp
 
@@ -149,13 +158,14 @@ for repositories it set up.
 ### 4.2 Header
 
 The file starts with YAML front matter giving the spec version, the system's
-name, and its source, then prose for human readers:
+name, its source, and any former sources, then prose for human readers:
 
 ```markdown
 ---
 stamp: 1
 system: repo-setup
-source: https://github.com/johnfoland/repo-setup
+source: https://github.com/chocs-cat/repo-setup
+former_sources: [https://github.com/johnfoland/repo-setup]
 ---
 
 # repo-setup migrations
@@ -163,7 +173,14 @@ source: https://github.com/johnfoland/repo-setup
 Each entry is a change existing repositories may want. …
 ```
 
-`system` MUST match the stamp's file name, and `source` the stamp's `source`.
+`system` MUST match the stamp's file name, and the stamp MUST belong to the
+system (§3.4). The stamp in §3.2 does: it was written before this system moved.
+
+`former_sources` (optional) lists the addresses the system was published from
+before, as a YAML flow list on one line, so that simple line-based parsers can
+read it. A system MUST list only addresses it was itself published from.
+Readers MUST ignore front matter keys they don't know.
+
 The current level is the highest entry number in the file; it is not stored
 separately, so it cannot drift.
 
@@ -235,7 +252,9 @@ An applying skill updates its own system only, in this order.
    picked, since every migration up to it has now been reviewed. `deferred`
    and `[declined]` take this run's answers; a migration that was applied,
    or found already present, leaves both, and one held back for another
-   system goes in `deferred`.
+   system goes in `deferred`. A new stamp takes the system's current
+   `source`; an existing one keeps its own unless a picked migration changes
+   it (§3.4).
 6. **Land it as one change** (one commit or pull request), the stamp
    included, so the repository's history shows the move from one level to
    the next. One change updates one system: a tool that offers to update
@@ -264,8 +283,9 @@ Finding a system's installed `MIGRATIONS.md` depends on where the reader's
 agents keep skills (for example `~/.claude/skills/<name>/`,
 `~/.agents/skills/<name>/`, or a plugin's installed copy); this spec only
 fixes the file's name, its place beside the applying skill, and its header.
-When several installed copies with the same `source` disagree, the reader
-SHOULD report the highest level and say that copies differ.
+Installed copies that one stamp belongs to (§3.4) are copies of one system,
+even when an older copy gives a former `source`. When they disagree, the
+reader SHOULD report the highest level and say that copies differ.
 
 A reader MUST NOT apply migrations itself or edit a stamp. It MAY offer to
 start an agent session that runs the applying skill.
@@ -303,7 +323,8 @@ SHOULD show the stamp's `level` and say it cannot interpret the rest.
 - **A system's own keys in a table of its name:** the spec owns the top
   level, so neither side can collide with the other as both change.
 - **Bare names, with `source` to detect clashes:** short, readable file
-  names; the rare clash is caught rather than designed away.
+  names; the rare clash is caught rather than designed away. A system that
+  moves lists its `former_sources`, so its own move is not taken for a clash.
 - **One system per change:** each update stays reviewable, one system's bad
   migration can't block another's, and cross-system needs are stated as
   **Requires** and checked against the other system's stamp.
