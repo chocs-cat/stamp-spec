@@ -27,11 +27,11 @@ copy and adapt the text.
 ## DEC-3: `level`, not `version`, and bare migration numbers (2026-10)
 
 A stamp records a `level`: the highest migration number reviewed. `version`,
-which repo-setup's stamps used first, was ruled out because these numbers are
+which repokit's stamps used first, was ruled out because these numbers are
 not release versions, and a system often releases without adding a
 migration. For the same reason migrations are named by bare number (`## 3:`
 headings, `deferred = [2]`, `3 = "…"` in `[declined]`, "migration 3" in
-prose), not repo-setup's `v3`: the `v` read as a version beside the system's
+prose), not repokit's early `v3`: the `v` read as a version beside the system's
 own release numbers. TOML reads `[declined]` keys as text, so they are written in
 plain decimal and readers compare them as integers; a typed table per
 declined migration was ruled out as three lines where one does.
@@ -41,7 +41,7 @@ declined migration was ruled out as three lines where one does.
 ## DEC-4: A system's own keys go in a table named after it (2026-10)
 
 The spec owns every top-level key and the `[declined]` table; a system keeps
-its own data under `[<system>]` (`[repo-setup]`, `[repo-setup.declined]`).
+its own data under `[<system>]` (`[repokit]`, `[repokit.declined]`).
 Top-level system keys with a reserved list were ruled out: settling this
 before 1.0 is the cheapest moment, and with separate homes neither the spec
 nor a system can collide with the other as both change.
@@ -98,3 +98,26 @@ change before anything worked. Both format versions stay `1`: the key is
 optional, and existing files read as before.
 
 *Where:* SPEC.md §3.4, §4.2, §5, §6.
+
+## DEC-9: A baseline migration has no fields (2026-12)
+
+Migration 1 may be a baseline, which has nothing to apply. It carries no
+**Detect** or **Apply**, only prose; every other migration needs both.
+Requiring them there too was ruled out because they would hold filler
+("always present", "nothing to apply").
+
+*Where:* SPEC.md §4.3.
+
+## DEC-10: The validator is Python, run from this repository's tags (2026-12)
+
+`stamp-check` checks migrations files and stamps against the spec. It is one
+Python file that needs only the standard library, which reads TOML, and it is
+run with `uvx` from a release tag, so its version is the spec's. Node was
+ruled out because it would need a TOML dependency, a package registry because
+it adds an account and a publishing job, and copying the file into each
+plugin because copies drift from the spec. It is tested against relay and
+repokit at pinned commits: following their latest would let a change there
+fail this repository's required check. It judges only what is deterministic,
+never whether **Detect** or **Apply** is well written.
+
+*Where:* README.md, *Using it*; `src/stamp_check.py`; `tests/plugins.toml`.

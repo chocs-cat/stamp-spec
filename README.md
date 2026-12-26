@@ -25,10 +25,31 @@ address in `former_sources` (§4.2), so the stamps already written keep working.
 stamps and compare their `level` with the installed skill's migrations, as
 §6 describes.
 
+### Checking a repository
+
+`stamp-check` checks the migrations files a repository ships and the stamps it
+holds against the spec, and that the two agree when it has both for one
+system. It needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or later,
+which uv downloads if it is missing. Run it at the repository's root, or in its
+CI:
+
+```sh
+uvx --from git+https://github.com/chocs-cat/stamp-spec@<tag> stamp-check
+```
+
+`<tag>` is one of this repository's
+[releases](https://github.com/chocs-cat/stamp-spec/releases), v0.3.0 or later.
+In GitHub Actions, add the `astral-sh/setup-uv` step before it; nothing else
+needs installing. Each problem is printed with its file, line and the section
+of SPEC.md behind it. Errors make it exit 1; warnings don't. It exits 2 when
+it finds neither a migrations file nor a stamp. It can't tell whether a
+migration's **Detect** and **Apply** are well written.
+
 ## Development
 
 `make check` runs everything CI runs: markdownlint and a link check over the
-Markdown. Run `npm ci` first.
+Markdown, and the validator's lint and tests, which include a run on two real
+plugins. It needs Node and uv; run `npm ci` first.
 
 ## License
 

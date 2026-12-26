@@ -7,7 +7,8 @@ The Stamp specification: a convention for agent skills that write files into
 repositories, so a repository records which of a skill's changes it has
 reviewed (a stamp at `.agents/<system>.toml`) and the skill describes each
 change for an agent to apply (`MIGRATIONS.md`). The product is `SPEC.md`;
-README.md introduces it for readers and adopters.
+README.md introduces it for readers and adopters. `src/stamp_check.py` is
+`stamp-check`, the validator adopters run on their repositories.
 
 ## Before you start
 
@@ -17,10 +18,12 @@ README.md introduces it for readers and adopters.
 
 ## Commands
 
-- `npm ci`: set up a fresh checkout (Node from `.node-version`).
-- `make check`: everything CI checks (markdownlint and a link check). Run it
-  before every push.
-- `make lint` or `make links`: one half, for the loop while working.
+- `npm ci`: set up a fresh checkout (Node from `.node-version`; uv must be
+  installed too).
+- `make check`: everything CI checks. Run it before every push.
+- `make lint` (markdownlint), `make links`, `make python` (ruff), `make test`
+  or `make self` (`stamp-check` on this repository): one part, for the loop
+  while working.
 
 ## Workflow
 
@@ -36,18 +39,23 @@ README.md introduces it for readers and adopters.
 
 ## Conventions
 
-- **The spec stays generic.** repo-setup and relay appear only as examples;
+- **The spec stays generic.** repokit and relay appear only as examples;
   no rule may depend on one system's conventions, paths, or tools, since
   other people's skills adopt it.
 - **Examples obey the rules.** Every TOML and Markdown example in SPEC.md
   must be valid under the spec as written; when a rule changes, update the
   examples in the same pull request.
+- **The validator follows the spec.** A change to a rule changes
+  `src/stamp_check.py` and its tests in the same pull request. A broken MUST
+  or a missing required part is an error; a SHOULD, or a likely mistake the
+  spec allows, is a warning. It stays standard library only. relay and repokit
+  are tested at the commits `tests/plugins.toml` pins.
 - **Two version numbers.** The document's version (release-please's, in the
   *Version* line) changes with every release. The format version (`stamp = 1`
   in stamps, `stamp: 1` in migrations files) changes only when an existing
   stamp or migrations file would no longer read correctly; such a change is a
   breaking change (`feat!`).
-- **Nothing private.** The repository will be public: no personal paths,
+- **Nothing private.** The repository is public: no personal paths,
   hostnames, or private repositories in files, examples, or issues.
 
 ## Roadmap: GitHub Issues
@@ -83,9 +91,9 @@ go-ahead, and verifies what that publishes.
   release nothing on their own. Pull requests are squash-merged, so the title
   is the commit release-please reads.
 - Don't edit versions or `CHANGELOG.md`; release-please owns them, including
-  SPEC.md's *Version* line. It keeps a release pull request open, and merging
-  it tags `vX.Y.Z` and creates the GitHub release. That merge is the
-  maintainer's call.
+  SPEC.md's *Version* line and `stamp-check`'s `__version__`. It keeps
+  a release pull request open, and merging it tags `vX.Y.Z` and creates the
+  GitHub release. That merge is the maintainer's call.
 - To force a version, add a `Release-As: X.Y.Z` footer to a commit. To fix the
   type or wording of an already-merged pull request, add a
   `BEGIN_COMMIT_OVERRIDE` … `END_COMMIT_OVERRIDE` block with the corrected

@@ -52,7 +52,8 @@
     ".": {
       "initial-version": "0.1.0",
       "extra-files": [
-        "SPEC.md"
+        "SPEC.md",
+        "src/stamp_check.py"
       ]
     }
   }
