@@ -199,14 +199,14 @@ followed by a list of fields:
 - **Apply:** move the pattern into a `SKIP` env on the `filter` step, …
 ```
 
-- **Detect** (required): how an agent tells whether the repository already
-  has this change, in prose precise enough to check. It is what keeps a
-  migration safe to offer to a repository that got there another way. It is
-  prose only: readers decide whether a repository is behind from levels
-  (§6), and an agent is present whenever **Detect** is read.
-- **Apply** (required): how to bring a repository that lacks it up to it,
-  written for an agent: what to change, what to keep, what to check first,
-  and when to ask the owner instead.
+- **Detect** (required, except in a baseline): how an agent tells whether the
+  repository already has this change, in prose precise enough to check. It is
+  what keeps a migration safe to offer to a repository that got there another
+  way. It is prose only: readers decide whether a repository is behind from
+  levels (§6), and an agent is present whenever **Detect** is read.
+- **Apply** (required, except in a baseline): how to bring a repository that
+  lacks it up to it, written for an agent: what to change, what to keep, what
+  to check first, and when to ask the owner instead.
 - **Area** (optional): the part of the system's output the change belongs
   to. A repository without that area skips the migration. The system defines
   its areas; an entry without one applies to every repository.
@@ -225,7 +225,9 @@ followed by a list of fields:
 
 A system that predates this spec MAY make migration 1 a baseline: "everything the
 skill set up before migrations existed; nothing to apply." Unstamped
-repositories then start their review at the migrations that follow.
+repositories then start their review at the migrations that follow. A baseline
+has no fields, **Detect** and **Apply** included, only prose saying what it
+covers.
 
 ## 5. Updating a repository
 
@@ -331,3 +333,5 @@ SHOULD show the stamp's `level` and say it cannot interpret the rest.
 - **Prose-only Detect:** readers need only levels; detection happens during
   an update, where an agent is present, so no reader runs a system's code in
   your repositories.
+- **A baseline has no fields:** there is nothing to detect or apply, so
+  required fields would hold filler.

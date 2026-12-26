@@ -1,0 +1,11 @@
+# Real systems the validator must accept, each at a fixed commit so a change
+# in one can't break this repository's checks. Move a pin on purpose, to test
+# against a newer version.
+
+[relay]
+url = "https://github.com/chocs-cat/relay"
+commit = "b7d7a2be02194f9374b511e27b30ec16daeef95e"
+
+[repokit]
+url = "https://github.com/chocs-cat/repokit"
+commit = "0a33955067895356ab54e81832d6742dcfd49abc"

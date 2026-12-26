@@ -1,0 +1,26 @@
+[project]
+name = "stamp-spec"
+description = "Check a repository's migrations files and stamps against the Stamp specification."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.scripts]
+stamp-check = "stamp_check:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/stamp_check.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/stamp_check.py"]
+sources = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

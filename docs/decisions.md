@@ -98,3 +98,26 @@ change before anything worked. Both format versions stay `1`: the key is
 optional, and existing files read as before.
 
 *Where:* SPEC.md §3.4, §4.2, §5, §6.
+
+## DEC-9: A baseline migration has no fields (2026-12)
+
+Migration 1 may be a baseline, which has nothing to apply. It carries no
+**Detect** or **Apply**, only prose; every other migration needs both.
+Requiring them there too was ruled out because they would hold filler
+("always present", "nothing to apply").
+
+*Where:* SPEC.md §4.3.
+
+## DEC-10: The validator is Python, run from this repository's tags (2026-12)
+
+`stamp-check` checks migrations files and stamps against the spec. It is one
+Python file that needs only the standard library, which reads TOML, and it is
+run with `uvx` from a release tag, so its version is the spec's. Node was
+ruled out because it would need a TOML dependency, a package registry because
+it adds an account and a publishing job, and copying the file into each
+plugin because copies drift from the spec. It is tested against relay and
+repokit at pinned commits: following their latest would let a change there
+fail this repository's required check. It judges only what is deterministic,
+never whether **Detect** or **Apply** is well written.
+
+*Where:* README.md, *Using it*; `src/stamp_check.py`; `tests/plugins.toml`.

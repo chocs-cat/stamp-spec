@@ -35,7 +35,7 @@ pieces = ["check", "ci", "dependabot", "release-please", "roadmap", "protection"
 # hand. Keep it small: each job past the first needs a reason, and later
 # update runs ask whether it still holds.
 [repokit.ci]
-supports = "node 24, pinned in .node-version (tooling only; nothing ships)"
+supports = "python >=3.11 for stamp-check, checked on 3.11 through uv; node 24, pinned in .node-version, for the Markdown checks"
 
 [[repokit.ci.job]]
 name = "check"
