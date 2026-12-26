@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/chocs-cat/stamp-spec/compare/v0.2.0...v0.3.0) (2026-12-26)
+
+
+### Features
+
+* add stamp-check, a validator for migrations files and stamps ([#15](https://github.com/chocs-cat/stamp-spec/issues/15)) ([4fadfbc](https://github.com/chocs-cat/stamp-spec/commit/4fadfbc9526fa5c30488946979e724666cda5260))
+
 ## [0.2.0](https://github.com/chocs-cat/stamp-spec/compare/v0.1.0...v0.2.0) (2026-12-24)
 
 

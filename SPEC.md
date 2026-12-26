@@ -1,6 +1,6 @@
 # Stamp
 
-**Version 0.2.0** (draft) <!-- x-release-please-version -->
+**Version 0.3.0** (draft) <!-- x-release-please-version -->
 
 A convention for agent skills that write files into repositories and change
 what they write over time: how a repository records which of a skill's
