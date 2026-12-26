@@ -39,10 +39,11 @@ uvx --from git+https://github.com/chocs-cat/stamp-spec@<tag> stamp-check
 
 `<tag>` is one of this repository's
 [releases](https://github.com/chocs-cat/stamp-spec/releases), v0.3.0 or later.
-Each problem is printed with its file, line and the section of SPEC.md behind
-it. Errors make it exit 1; warnings don't. It exits 2 when it finds neither a
-migrations file nor a stamp. It can't tell whether a migration's **Detect** and
-**Apply** are well written.
+In GitHub Actions, add the `astral-sh/setup-uv` step before it; nothing else
+needs installing. Each problem is printed with its file, line and the section
+of SPEC.md behind it. Errors make it exit 1; warnings don't. It exits 2 when
+it finds neither a migrations file nor a stamp. It can't tell whether a
+migration's **Detect** and **Apply** are well written.
 
 ## Development
 

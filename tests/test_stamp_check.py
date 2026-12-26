@@ -270,7 +270,7 @@ class SpecExamples(Case):
         header, entry = [text for language, text in blocks if language == "markdown"]
         stub = "- **Detect:** it is there.\n- **Apply:** put it there.\n"
         migrations = f"{header}\n## 4: Fourth\n\n{stub}\n{entry}\n## 2: Second\n\n{stub}\n## 1: Baseline\n"
-        self.assertEqual(self.run_check(migrations=migrations, stamp=stamp, name="repo-setup"), ([], 1, 1))
+        self.assertEqual(self.run_check(migrations=migrations, stamp=stamp, name="repokit"), ([], 1, 1))
 
 
 class Command(Case):

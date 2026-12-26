@@ -39,7 +39,7 @@ README.md introduces it for readers and adopters. `src/stamp_check.py` is
 
 ## Conventions
 
-- **The spec stays generic.** repo-setup and relay appear only as examples;
+- **The spec stays generic.** repokit and relay appear only as examples;
   no rule may depend on one system's conventions, paths, or tools, since
   other people's skills adopt it.
 - **Examples obey the rules.** Every TOML and Markdown example in SPEC.md
@@ -55,7 +55,7 @@ README.md introduces it for readers and adopters. `src/stamp_check.py` is
   in stamps, `stamp: 1` in migrations files) changes only when an existing
   stamp or migrations file would no longer read correctly; such a change is a
   breaking change (`feat!`).
-- **Nothing private.** The repository will be public: no personal paths,
+- **Nothing private.** The repository is public: no personal paths,
   hostnames, or private repositories in files, examples, or issues.
 
 ## Roadmap: GitHub Issues

@@ -27,11 +27,11 @@ copy and adapt the text.
 ## DEC-3: `level`, not `version`, and bare migration numbers (2026-10)
 
 A stamp records a `level`: the highest migration number reviewed. `version`,
-which repo-setup's stamps used first, was ruled out because these numbers are
+which repokit's stamps used first, was ruled out because these numbers are
 not release versions, and a system often releases without adding a
 migration. For the same reason migrations are named by bare number (`## 3:`
 headings, `deferred = [2]`, `3 = "…"` in `[declined]`, "migration 3" in
-prose), not repo-setup's `v3`: the `v` read as a version beside the system's
+prose), not repokit's early `v3`: the `v` read as a version beside the system's
 own release numbers. TOML reads `[declined]` keys as text, so they are written in
 plain decimal and readers compare them as integers; a typed table per
 declined migration was ruled out as three lines where one does.
@@ -41,7 +41,7 @@ declined migration was ruled out as three lines where one does.
 ## DEC-4: A system's own keys go in a table named after it (2026-10)
 
 The spec owns every top-level key and the `[declined]` table; a system keeps
-its own data under `[<system>]` (`[repo-setup]`, `[repo-setup.declined]`).
+its own data under `[<system>]` (`[repokit]`, `[repokit.declined]`).
 Top-level system keys with a reserved list were ruled out: settling this
 before 1.0 is the cheapest moment, and with separate homes neither the spec
 nor a system can collide with the other as both change.

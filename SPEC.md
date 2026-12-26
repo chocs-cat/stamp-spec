@@ -66,21 +66,21 @@ key; readers MUST ignore other files there.
 ### 3.2 Keys
 
 ```toml
-# Written by the repo-setup skill, which reads it on later runs to offer only
+# Written by repokit, whose update skill reads it on later runs to offer only
 # what changed since. Edit `deferred` or `declined` by hand to change what it
 # offers.
 stamp = 1
-source = "https://github.com/johnfoland/repo-setup"
+source = "https://github.com/johnfoland/repokit"
 level = 4
 deferred = [2]
 
 [declined]
 3 = "CI here runs on every path on purpose"
 
-[repo-setup]
+[repokit]
 pieces = ["check", "ci", "roadmap"]
 
-[repo-setup.declined]
+[repokit.declined]
 dependabot = "updates are batched by hand"
 ```
 
@@ -112,7 +112,7 @@ The stamp SHOULD open with a comment naming the system and saying that
 ### 3.3 The system's own keys
 
 A system keeps anything else it records in a table named after the system:
-`[repo-setup]` above, with sub-tables as it needs (`[repo-setup.declined]`
+`[repokit]` above, with sub-tables as it needs (`[repokit.declined]`
 for things the owner turned down that are not migrations, such as an
 optional piece). This spec never adds keys inside that table, and a system
 never adds keys outside it, so neither can collide with the other as both
@@ -163,12 +163,12 @@ name, its source, and any former sources, then prose for human readers:
 ```markdown
 ---
 stamp: 1
-system: repo-setup
-source: https://github.com/chocs-cat/repo-setup
-former_sources: [https://github.com/johnfoland/repo-setup]
+system: repokit
+source: https://github.com/chocs-cat/repokit
+former_sources: [https://github.com/johnfoland/repokit]
 ---
 
-# repo-setup migrations
+# repokit migrations
 
 Each entry is a change existing repositories may want. …
 ```
